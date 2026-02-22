@@ -5,7 +5,7 @@
   padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--color-border);
   transition: background 150ms ease;
-  cursor: default;
+  cursor: pointer;
 }
 
 .flight-log-entry:hover {

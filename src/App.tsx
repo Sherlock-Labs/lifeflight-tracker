@@ -10,7 +10,7 @@ import { ErrorBanner } from "./components/ErrorBanner";
 import type { TrackedAircraft } from "./types";
 
 export default function App() {
-  const { aircraft, status, error, isOffline, lastUpdated, failureCount } = useAircraftPoller();
+  const { aircraft, status, error, isOffline, lastUpdated, failureCount, retry } = useAircraftPoller();
   const flightLog = useFlightLog(aircraft);
   const [selectedAircraft, setSelectedAircraft] = useState<TrackedAircraft | null>(null);
 
@@ -52,6 +52,7 @@ export default function App() {
               error={error}
               isOffline={isOffline}
               failureCount={failureCount}
+              onRetry={retry}
             />
           )}
 
@@ -59,6 +60,7 @@ export default function App() {
             <DetailPanel
               aircraft={selectedLive}
               fallbackAircraft={selectedAircraft}
+              firstDetected={flightLog.find((e) => e.hex === selectedAircraft.hex)?.firstDetected ?? null}
               onClose={handlePanelClose}
             />
           )}

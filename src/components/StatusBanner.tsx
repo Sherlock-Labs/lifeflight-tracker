@@ -92,12 +92,9 @@ export function StatusBanner({ aircraft, status, isOffline, lastUpdated }: Props
         </div>
       </div>
 
-      <div className="status-banner__right">
-        <span className="status-banner__sitename">LifeFlight Tracker</span>
-        {renderMeta() && (
-          <span className="status-banner__meta">{renderMeta()}</span>
-        )}
-      </div>
+      {renderMeta() && (
+        <span className="status-banner__meta">{renderMeta()}</span>
+      )}
     </header>
   );
 }

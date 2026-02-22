@@ -11,6 +11,7 @@ export interface PollerResult {
   isOffline: boolean;
   lastUpdated: Date | null;
   failureCount: number;
+  retry: () => void;
 }
 
 export function useAircraftPoller(): PollerResult {
@@ -103,5 +104,5 @@ export function useAircraftPoller(): PollerResult {
     };
   }, [startPolling, stopPolling]);
 
-  return { aircraft, status, error, isOffline, lastUpdated, failureCount };
+  return { aircraft, status, error, isOffline, lastUpdated, failureCount, retry: startPolling };
 }

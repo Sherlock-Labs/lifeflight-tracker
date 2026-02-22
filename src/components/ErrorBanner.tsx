@@ -4,9 +4,10 @@ interface Props {
   error: string | null;
   isOffline: boolean;
   failureCount: number;
+  onRetry: () => void;
 }
 
-export function ErrorBanner({ error, isOffline, failureCount }: Props) {
+export function ErrorBanner({ error, isOffline, failureCount, onRetry }: Props) {
   if (isOffline) {
     return (
       <div className="error-banner error-banner--offline" role="alert">
@@ -41,6 +42,9 @@ export function ErrorBanner({ error, isOffline, failureCount }: Props) {
           : "Unable to reach flight data. Retrying automatically."
         }
       </span>
+      {!isPersistent && (
+        <button className="error-banner__action" onClick={onRetry}>Retry</button>
+      )}
     </div>
   );
 }

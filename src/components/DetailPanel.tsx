@@ -14,10 +14,11 @@ import {
 interface Props {
   aircraft: TrackedAircraft | null;         // Currently live aircraft (null = landed)
   fallbackAircraft: TrackedAircraft;        // Last known data to display
+  firstDetected: Date | null;               // When aircraft was first seen this session
   onClose: () => void;
 }
 
-export function DetailPanel({ aircraft, fallbackAircraft, onClose }: Props) {
+export function DetailPanel({ aircraft, fallbackAircraft, firstDetected, onClose }: Props) {
   const isLanded = aircraft === null;
   const ac = aircraft ?? fallbackAircraft;
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -141,7 +142,10 @@ export function DetailPanel({ aircraft, fallbackAircraft, onClose }: Props) {
 
         {/* Footer */}
         <div className="detail-panel__footer">
-          First detected at {formatTime(new Date(ac.lastSeen))} &middot; {formatDuration(new Date(ac.lastSeen))} ago
+          {firstDetected
+            ? <>First detected at {formatTime(firstDetected)} &middot; {formatDuration(firstDetected)} ago</>
+            : <>Tracking since {formatTime(new Date(ac.lastSeen))}</>
+          }
         </div>
       </aside>
     </>
