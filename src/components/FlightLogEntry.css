@@ -1,0 +1,122 @@
+.flight-log-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+  transition: background 150ms ease;
+  cursor: default;
+}
+
+.flight-log-entry:hover {
+  background: var(--color-surface-2);
+}
+
+/* === INDICATOR DOT === */
+.flight-log-entry__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+  background: var(--color-text-muted);
+}
+
+.flight-log-entry--active .flight-log-entry__dot {
+  background: var(--color-live);
+}
+
+.flight-log-entry--completed .flight-log-entry__dot {
+  background: var(--color-text-muted);
+}
+
+/* Small pulse ring for flight log dots */
+.pulse-ring-sm {
+  animation: pulseRingSm 2s ease-out infinite;
+}
+
+@keyframes pulseRingSm {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--color-live-rgb), 0.5); }
+  70%  { box-shadow: 0 0 0 5px rgba(var(--color-live-rgb), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--color-live-rgb), 0); }
+}
+
+/* === ENTRY CONTENT === */
+.flight-log-entry__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.flight-log-entry__id {
+  font-family: var(--font-family);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Classification colors for identifier */
+.flight-log-entry--confirmed .flight-log-entry__id {
+  color: var(--color-confirmed);
+}
+.flight-log-entry--likely .flight-log-entry__id {
+  color: var(--color-likely);
+}
+.flight-log-entry--other .flight-log-entry__id {
+  color: var(--color-text-secondary);
+}
+
+.flight-log-entry__type {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* === RIGHT COLUMN === */
+.flight-log-entry__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.flight-log-entry__time {
+  font-family: var(--font-family);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.flight-log-entry__duration {
+  font-family: var(--font-family);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.flight-log-entry__duration--active {
+  color: var(--color-confirmed);
+}
+
+/* === ENTRANCE ANIMATION === */
+.flight-log-entry--new {
+  animation: logEntryIn 250ms ease-out;
+}
+
+@keyframes logEntryIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring-sm { animation: none; }
+  .flight-log-entry--new { animation: none; }
+}

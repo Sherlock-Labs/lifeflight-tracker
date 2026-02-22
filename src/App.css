@@ -1,0 +1,143 @@
+/* ===================================================
+   DESIGN TOKENS
+   =================================================== */
+:root {
+  /* Backgrounds */
+  --color-bg:            #080c10;
+  --color-surface-1:     #0e1520;
+  --color-surface-2:     #161f2e;
+  --color-surface-3:     #1e2a3c;
+
+  /* Text */
+  --color-text-primary:  #e8ecf0;
+  --color-text-secondary:#8a9bb0;
+  --color-text-muted:    #4f5f72;
+  --color-text-inverse:  #080c10;
+
+  /* Classification Colors */
+  --color-confirmed:     #3de8d6;
+  --color-confirmed-dim: #1a6b65;
+  --color-likely:        #f5c842;
+  --color-likely-dim:    #6b520f;
+  --color-other:         #3a4a5c;
+  --color-other-text:    #6a7a8e;
+
+  /* Status */
+  --color-live:          #3de8d6;
+  --color-live-dim:      rgba(61, 232, 214, 0.12);
+  --color-error:         #e05252;
+  --color-error-dim:     rgba(224, 82, 82, 0.12);
+  --color-offline:       #f5c842;
+  --color-offline-dim:   rgba(245, 200, 66, 0.10);
+
+  /* Borders */
+  --color-border:        rgba(255, 255, 255, 0.06);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+
+  /* RGB channels for rgba() transparency */
+  --color-confirmed-rgb: 61, 232, 214;
+  --color-likely-rgb:    245, 200, 66;
+  --color-live-rgb:      61, 232, 214;
+  --color-error-rgb:     224, 82, 82;
+
+  /* Typography */
+  --font-family:    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-ui:        "Inter", system-ui, -apple-system, sans-serif;
+
+  --text-xs:   0.6875rem;
+  --text-sm:   0.75rem;
+  --text-base: 0.875rem;
+  --text-md:   1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.375rem;
+  --text-2xl:  1.75rem;
+  --text-3xl:  2.25rem;
+
+  --font-weight-normal:   400;
+  --font-weight-medium:   500;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  --leading-tight:   1.2;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.6;
+
+  /* Spacing (4px grid) */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Border Radius */
+  --radius-sm:  4px;
+  --radius-md:  6px;
+  --radius-lg:  10px;
+  --radius-xl:  16px;
+
+  /* Shadows */
+  --shadow-panel:  0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-marker: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --shadow-inset:  inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Map */
+  --map-height-desktop: calc(100vh - 72px);
+  --map-height-mobile:  55vh;
+  --detail-panel-width: 320px;
+  --flight-log-width:   320px;
+}
+
+/* ===================================================
+   APP LAYOUT
+   =================================================== */
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.app__body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.app__map-area {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Desktop: side-by-side */
+@media (min-width: 1024px) {
+  .app__body {
+    flex-direction: row;
+  }
+  .app__map-area {
+    flex: 1;
+  }
+}
+
+/* Mobile / tablet: stack vertically */
+@media (max-width: 1023px) {
+  .app {
+    height: 100dvh;
+    overflow: auto;
+  }
+  .app__body {
+    flex-direction: column;
+    overflow: visible;
+    flex: unset;
+  }
+  .app__map-area {
+    position: relative;
+    height: var(--map-height-mobile);
+    flex-shrink: 0;
+  }
+}
